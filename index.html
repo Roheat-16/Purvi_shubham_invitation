@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shubham &amp; Purvi — Wedding Invitation</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cinzel Decorative, Cormorant Garamond, Playfair Display, Lora, Plus Jakarta Sans & Tiro Devanagari Hindi -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FFF8EB',
+            parchment: '#F7E8D0',
+            crimson: '#6B1424',
+            maroon: '#520D19',
+            gold: '#C59B38',
+            goldbright: '#D4AF37',
+            henna: '#4A2511',
+            turmeric: '#E69D24',
+            emeraldroyal: '#234E3C',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', '"Lora"', 'serif'],
+            editorial: ['"Lora"', '"Cormorant Garamond"', 'serif'],
+            display: ['"Cinzel Decorative"', '"Playfair Display"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            hindi: ['"Tiro Devanagari Hindi"', 'serif'],
+          },
+          animation: {
+            'spin-slow': 'spin 45s linear infinite',
+            'spin-reverse-slow': 'spinReverse 60s linear infinite',
+            'float': 'float 6s ease-in-out infinite',
+            'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+          },
+          keyframes: {
+            spinReverse: {
+              '0%': { transform: 'rotate(360deg)' },
+              '100%': { transform: 'rotate(0deg)' },
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-8px)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { opacity: '0.85', transform: 'scale(1)' },
+              '50%': { opacity: '1', transform: 'scale(1.03)' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base Heritage Parchment Texture & Scrollbar */
+    body {
+      background-color: #FFF8EB;
+      color: #4A2511;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 20% 15%, rgba(197, 155, 56, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 80% 70%, rgba(107, 20, 36, 0.06) 0%, transparent 50%),
+        repeating-linear-gradient(45deg, rgba(197, 155, 56, 0.025) 0px, rgba(197, 155, 56, 0.025) 1px, transparent 1px, transparent 12px);
+    }
+
+    /* Gold Foil Text Effect */
+    .gold-foil-text {
+      background: linear-gradient(135deg, #9B711C 0%, #D4AF37 30%, #F6E299 50%, #C59B38 75%, #8A6114 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-size: 200% auto;
+      animation: shimmer 5s linear infinite;
+    }
+
+    @keyframes shimmer {
+      to {
+        background-position: 200% center;
+      }
+    }
+
+    /* Royal Jharokha Arch Frame */
+    .jharokha-arch {
+      border-radius: 999px 999px 28px 28px;
+    }
+
+    /* Ornate Double Border Card */
+    .royal-card {
+      position: relative;
+      background: linear-gradient(180deg, #FFFDF9 0%, #FFF6E5 100%);
+      border: 1px solid rgba(197, 155, 56, 0.45);
+      box-shadow: 0 12px 35px -8px rgba(74, 37, 17, 0.12);
+    }
+
+    .royal-card::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(197, 155, 56, 0.3);
+      border-radius: inherit;
+      pointer-events: none;
+    }
+
+    /* Reveal on Scroll Transitions */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Curtain Opening Overlay */
+    #curtain-overlay {
+      transition: opacity 1s ease, visibility 1s ease;
+    }
+    .curtain-left, .curtain-right {
+      transition: transform 1.25s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+    #curtain-overlay.opened .curtain-left {
+      transform: translateX(-100%);
+    }
+    #curtain-overlay.opened .curtain-right {
+      transform: translateX(100%);
+    }
+    #curtain-overlay.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F7E8D0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C59B38;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-crimson selection:text-ivory">
+
+  <!-- Ambient Floating Marigold Petals Canvas -->
+  <canvas id="petals-canvas" class="fixed inset-0 pointer-events-none z-10"></canvas>
+
+  <!-- ========================================================= -->
+  <!-- ROYAL VELVET CURTAIN ENTRANCE OVERLAY                     -->
+  <!-- ========================================================= -->
+  <div id="curtain-overlay" class="fixed inset-0 z-50 flex items-center justify-center overflow-hidden">
+    <!-- Left Curtain Panel -->
+    <div class="curtain-left absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-[#3B0811] via-[#5A0E1C] to-[#6B1424] border-r-2 border-gold/60 shadow-2xl"></div>
+    <!-- Right Curtain Panel -->
+    <div class="curtain-right absolute inset-y-0 right-0 w-1/2 bg-gradient-to-l from-[#3B0811] via-[#5A0E1C] to-[#6B1424] border-l-2 border-gold/60 shadow-2xl"></div>
+
+    <!-- Center Royal Seal & Open Invitation Button -->
+    <div id="curtain-seal" class="relative z-10 text-center px-6 max-w-md mx-auto transition-all duration-700">
+      <div class="w-40 h-40 sm:w-48 sm:h-48 mx-auto mb-6 relative flex items-center justify-center">
+        <!-- Rotating Mandala SVG Ring -->
+        <svg viewBox="0 0 200 200" class="w-full h-full animate-spin-slow text-gold/80">
+          <circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4" />
+          <circle cx="100" cy="100" r="82" fill="none" stroke="currentColor" stroke-width="1" />
+          <g stroke="currentColor" stroke-width="1" fill="none">
+            <polygon points="100,10 112,35 100,28 88,35" />
+            <polygon points="100,190 112,165 100,172 88,165" />
+            <polygon points="10,100 35,88 28,100 35,112" />
+            <polygon points="190,100 165,88 172,100 165,112" />
+            <polygon points="36,36 62,45 50,50 45,62" />
+            <polygon points="164,164 138,155 150,150 155,138" />
+            <polygon points="164,36 155,62 150,50 138,45" />
+            <polygon points="36,164 45,138 50,150 62,155" />
+          </g>
+        </svg>
+        <!-- Inner Wax Crest -->
+        <div class="absolute inset-6 rounded-full bg-gradient-to-br from-crimson to-[#3E0812] border-2 border-gold shadow-[0_0_30px_rgba(212,175,55,0.4)] flex flex-col items-center justify-center p-3">
+          <span class="font-hindi text-goldbright text-xs sm:text-sm tracking-wider">ॐ श्री गणेशाय नमः</span>
+          <span class="font-display text-2xl sm:text-3xl font-bold gold-foil-text mt-1">P &amp; S</span>
+        </div>
+      </div>
+
+      <p class="font-serif italic text-parchment/90 text-lg sm:text-xl mb-2">Together with our Families</p>
+      <h1 class="font-display text-2xl sm:text-3xl text-goldbright tracking-widest uppercase mb-6">Purvi &amp; Shubham</h1>
+
+      <button id="open-invite-btn" type="button" class="group relative inline-flex items-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-gold via-goldbright to-gold text-maroon font-semibold tracking-widest uppercase text-xs sm:text-sm shadow-[0_10px_25px_rgba(212,175,55,0.45)] hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer">
+        <span>Open Royal Invitation</span>
+        <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+        </svg>
+      </button>
+      <p class="text-[11px] text-parchment/60 mt-3 tracking-wider">Tap to enter &amp; play ambient sitar chimes</p>
+    </div>
+  </div>
+
+  <!-- Floating Ambient Sound Toggle Button -->
+  <button id="sound-toggle-btn" type="button" aria-label="Toggle Ambient Chimes" class="fixed top-4 right-4 z-40 flex items-center gap-2 px-3.5 py-2 rounded-full bg-ivory/90 backdrop-blur-md border border-gold/60 text-crimson shadow-md hover:bg-parchment transition-all text-xs font-medium cursor-pointer">
+    <span id="sound-icon" class="text-base">🔔</span>
+    <span id="sound-label" class="hidden sm:inline">Chimes Off</span>
+  </button>
+
+  <!-- Bottom Floating Pill Navigation -->
+  <nav class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-lg bg-maroon/95 backdrop-blur-md border border-gold/50 rounded-full px-2.5 py-2 shadow-[0_10px_30px_rgba(74,37,17,0.35)]">
+    <ul class="flex items-center justify-around text-[11px] sm:text-xs font-medium text-parchment">
+      <li><a href="#hero" class="px-2 py-1.5 rounded-full hover:bg-gold/20 hover:text-goldbright transition">Invite</a></li>
+      <li><a href="#our-story" class="px-2 py-1.5 rounded-full hover:bg-gold/20 hover:text-goldbright transition">Story</a></li>
+      <li><a href="#festivities" class="px-2 py-1.5 rounded-full hover:bg-gold/20 hover:text-goldbright transition">Events</a></li>
+      <li><a href="#venues" class="px-2 py-1.5 rounded-full hover:bg-gold/20 hover:text-goldbright transition">Venues</a></li>
+      <li><a href="#etiquette" class="px-2 py-1.5 rounded-full hover:bg-gold/20 hover:text-goldbright transition hidden sm:inline-block">Guide</a></li>
+      <li><a href="#rsvp" class="px-2.5 py-1.5 rounded-full bg-gold text-maroon font-semibold hover:bg-goldbright transition">RSVP</a></li>
+    </ul>
+  </nav>
+
+  <!-- ========================================================= -->
+  <!-- MAIN INVITATION CONTENT WRAPPER                           -->
+  <!-- ========================================================= -->
+  <main class="relative z-20 max-w-4xl mx-auto px-4 sm:px-6 pt-8 pb-28 space-y-20 sm:space-y-28">
+
+    <!-- ------------------------------------------------------- -->
+    <!-- 1. HERO SECTION (PAGE 1 OF PDF)                         -->
+    <!-- ------------------------------------------------------- -->
+    <section id="hero" class="relative pt-4">
+      <!-- Outer Ornamental Jharokha Card -->
+      <div class="royal-card jharokha-arch px-6 sm:px-14 pt-12 sm:pt-16 pb-12 sm:pb-16 text-center overflow-hidden">
+
+        <!-- Background Watermark Mandala -->
+        <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[340px] sm:w-[460px] h-[340px] sm:h-[460px] opacity-[0.07] pointer-events-none">
+          <svg viewBox="0 0 200 200" class="w-full h-full animate-spin-reverse-slow text-crimson">
+            <circle cx="100" cy="100" r="95" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 4"/>
+            <circle cx="100" cy="100" r="75" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="100" cy="100" r="55" fill="none" stroke="currentColor" stroke-width="1"/>
+            <path d="M100,5 L110,45 L145,20 L125,55 L170,50 L135,75 L185,90 L140,100 L185,110 L135,125 L170,150 L125,145 L145,180 L110,155 L100,195 L90,155 L55,180 L75,145 L30,150 L65,125 L15,110 L60,100 L15,90 L65,75 L30,50 L75,55 L55,20 L90,45 Z" fill="none" stroke="currentColor" stroke-width="1"/>
+          </svg>
+        </div>
+
+        <!-- Auspicious Ganesha Motif & Invocation -->
+        <div class="relative z-10 flex flex-col items-center">
+          <p class="font-hindi text-crimson text-xl sm:text-2xl font-semibold tracking-wide">
+            ॐ श्री गणेशाय नमः ॥
+          </p>
+
+          <!-- Ornate Traditional Lord Ganesha Graphic Right Below Invocation -->
+          <div class="w-28 h-28 sm:w-36 sm:h-36 my-4 text-crimson animate-float flex items-center justify-center">
+            <svg viewBox="0 0 160 160" class="w-full h-full drop-shadow-md">
+              <defs>
+                <radialGradient id="ganeshaAura" cx="50%" cy="48%" r="48%">
+                  <stop offset="0%" stop-color="#F6E299" stop-opacity="0.65"/>
+                  <stop offset="65%" stop-color="#C59B38" stop-opacity="0.18"/>
+                  <stop offset="100%" stop-color="#FFF8EB" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="royalGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#9B711C"/>
+                  <stop offset="50%" stop-color="#D4AF37"/>
+                  <stop offset="100%" stop-color="#8A6114"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Radiant Aura & Mandala Halo -->
+              <circle cx="80" cy="78" r="70" fill="url(#ganeshaAura)"/>
+              <circle cx="80" cy="78" r="64" fill="none" stroke="url(#royalGoldGrad)" stroke-width="1.4" stroke-dasharray="4 3"/>
+              <circle cx="80" cy="78" r="57" fill="none" stroke="#6B1424" stroke-width="0.8" opacity="0.5"/>
+
+              <!-- Ornate Mukut (Royal Crown) -->
+              <path d="M62 42 L80 18 L98 42 Z" fill="url(#royalGoldGrad)" stroke="#6B1424" stroke-width="1.3" stroke-linejoin="round"/>
+              <path d="M58 45 Q80 37 102 45" fill="none" stroke="#6B1424" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="80" cy="15" r="3" fill="#6B1424"/>
+              <circle cx="80" cy="31" r="2.5" fill="#6B1424"/>
+
+              <!-- Tilak on Forehead -->
+              <path d="M77 48 L77 56 M83 48 L83 56" stroke="#6B1424" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="80" cy="53" r="1.8" fill="#E69D24"/>
+
+              <!-- Graceful Large Ears with Gold Ornaments -->
+              <path d="M60 54 C38 44, 34 78, 56 84 C60 85, 62 79, 61 74" fill="none" stroke="#6B1424" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M54 60 C44 56, 42 73, 53 76" fill="none" stroke="#C59B38" stroke-width="1.4" stroke-linecap="round"/>
+              <path d="M100 54 C122 44, 126 78, 104 84 C100 85, 98 79, 99 74" fill="none" stroke="#6B1424" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M106 60 C116 56, 118 73, 107 76" fill="none" stroke="#C59B38" stroke-width="1.4" stroke-linecap="round"/>
+
+              <!-- Expressive Eyes & Brows -->
+              <path d="M65 59 Q70 56 74 59" fill="none" stroke="#6B1424" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M86 59 Q90 56 95 59" fill="none" stroke="#6B1424" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="70" cy="62" r="2" fill="#6B1424"/>
+              <circle cx="90" cy="62" r="2" fill="#6B1424"/>
+
+              <!-- Curved Trunk & Tusks -->
+              <path d="M73 67 C72 80, 74 92, 82 98 C89 103, 97 98, 94 90 C92 86, 87 88, 88 92" fill="none" stroke="#6B1424" stroke-width="3.4" stroke-linecap="round"/>
+              <!-- Left & Right Tusks -->
+              <path d="M65 73 Q61 78 65 81" fill="none" stroke="#C59B38" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M93 73 L96 76" fill="none" stroke="#C59B38" stroke-width="2.2" stroke-linecap="round"/>
+
+              <!-- Sacred Lotus Pedestal -->
+              <path d="M44 118 Q80 105 116 118 Q80 132 44 118 Z" fill="url(#royalGoldGrad)" stroke="#6B1424" stroke-width="1.2"/>
+              <path d="M54 125 Q80 116 106 125 Q80 136 54 125 Z" fill="#6B1424" opacity="0.88"/>
+              <path d="M66 112 Q80 100 94 112" fill="none" stroke="#6B1424" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <!-- Ornamental Divider -->
+          <div class="flex items-center justify-center gap-3 my-3 w-full max-w-xs">
+                <radialGradient id="hennaGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#E69D24" stop-opacity="0.25"/>
+                  <stop offset="100%" stop-color="#FFF8EB" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <circle cx="100" cy="60" r="55" fill="url(#hennaGlow)"/>
+              <!-- Intertwined Heart & Mandala Mehndi Motif -->
+              <path d="M100 95 C65 72, 48 52, 62 34 C72 22, 90 27, 100 40 C110 27, 128 22, 138 34 C152 52, 135 72, 100 95 Z" fill="none" stroke="#6B1424" stroke-width="2"/>
+              <path d="M100 86 C73 68, 60 52, 70 39 C78 30, 91 34, 100 45 C109 34, 122 30, 130 39 C140 52, 127 68, 100 86 Z" fill="none" stroke="#C59B38" stroke-width="1.2" stroke-dasharray="3 2"/>
+              <circle cx="100" cy="58" r="8" fill="none" stroke="#6B1424" stroke-width="1.5"/>
+              <circle cx="100" cy="58" r="3" fill="#C59B38"/>
+              <!-- Paisley Flourishes -->
+              <path d="M45 60 Q30 45 42 32 Q52 42 45 60 Z" fill="none" stroke="#C59B38" stroke-width="1.3"/>
+              <path d="M155 60 Q170 45 158 32 Q148 42 155 60 Z" fill="none" stroke="#C59B38" stroke-width="1.3"/>
+            </svg>
+          </div>
+
+          <p class="font-serif italic text-henna text-lg sm:text-xl max-w-md mx-auto mt-2">
+            “Your presence would make our special day even more memorable”
+          </p>
+
+          <!-- Sacred Sanskrit Shloka & Blessing Verse -->
+          <div class="mt-7 max-w-xl mx-auto px-5 py-4 rounded-2xl bg-parchment/60 border border-gold/40">
+            <p class="font-hindi text-crimson text-base sm:text-lg leading-relaxed">
+              वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।<br/>
+              निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥
+            </p>
+            <p class="font-editorial italic text-xs sm:text-sm text-henna/85 mt-2 leading-relaxed">
+              “O Lord Ganesha, of curved trunk and mighty form, whose splendor equals ten million suns—bless all our auspicious endeavors and remove every obstacle forevermore.”
+            </p>
+          </div>
+
+          <!-- Live Countdown Timer to January 31, 2027 -->
+          <div class="mt-8 w-full max-w-lg mx-auto">
+            <p class="text-[11px] uppercase tracking-[0.25em] text-crimson/80 font-semibold mb-3">Counting Down to the Sacred Vows • 31 Jan 2027</p>
+            <div class="grid grid-cols-4 gap-2.5 sm:gap-4">
+              <div class="bg-ivory/90 border border-gold/50 rounded-2xl py-3 px-2 shadow-sm">
+                <span id="cd-days" class="block font-display text-2xl sm:text-3xl font-bold text-crimson">00</span>
+                <span class="text-[10px] sm:text-xs uppercase tracking-wider text-henna/75">Days</span>
+              </div>
+              <div class="bg-ivory/90 border border-gold/50 rounded-2xl py-3 px-2 shadow-sm">
+                <span id="cd-hours" class="block font-display text-2xl sm:text-3xl font-bold text-crimson">00</span>
+                <span class="text-[10px] sm:text-xs uppercase tracking-wider text-henna/75">Hours</span>
+              </div>
+              <div class="bg-ivory/90 border border-gold/50 rounded-2xl py-3 px-2 shadow-sm">
+                <span id="cd-mins" class="block font-display text-2xl sm:text-3xl font-bold text-crimson">00</span>
+                <span class="text-[10px] sm:text-xs uppercase tracking-wider text-henna/75">Mins</span>
+              </div>
+              <div class="bg-ivory/90 border border-gold/50 rounded-2xl py-3 px-2 shadow-sm">
+                <span id="cd-secs" class="block font-display text-2xl sm:text-3xl font-bold text-crimson">00</span>
+                <span class="text-[10px] sm:text-xs uppercase tracking-wider text-henna/75">Secs</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Scroll Cue -->
+          <div class="mt-8 flex flex-col items-center text-gold">
+            <span class="text-[10px] uppercase tracking-[0.25em] mb-1">Scroll for Festivities</span>
+            <svg class="w-5 h-5 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------- -->
+    <!-- 1.5 TWO SOULS, ONE JOURNEY (OUR STORY)                  -->
+    <!-- ------------------------------------------------------- -->
+    <section id="our-story" class="reveal-item">
+      <div class="relative bg-gradient-to-b from-[#FFFDF9] via-ivory to-parchment/80 border border-gold/50 rounded-3xl p-7 sm:p-12 shadow-[0_15px_45px_rgba(107,20,36,0.08)] overflow-hidden">
+        <!-- Subtle Top Ornament -->
+        <div class="text-center max-w-2xl mx-auto space-y-3 mb-8">
+          <span class="text-xs uppercase tracking-[0.3em] text-gold font-semibold">A Timeless Bond Written in the Stars</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-crimson">TWO SOULS, ONE JOURNEY</h2>
+          <div class="flex items-center justify-center gap-3 pt-1 max-w-xs mx-auto">
+            <span class="h-[1px] flex-1 bg-gold/60"></span>
+            <span class="text-crimson text-sm">❖</span>
+            <span class="h-[1px] flex-1 bg-gold/60"></span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          <!-- Left Decorative Royal Arch Emblem -->
+          <div class="md:col-span-4 flex flex-col items-center justify-center">
+            <div class="jharokha-arch w-48 sm:w-56 bg-gradient-to-b from-crimson to-maroon p-6 text-center text-ivory border-2 border-gold shadow-xl">
+              <p class="font-hindi text-goldbright text-base mb-2">शुभ विवाह</p>
+              <div class="w-20 h-20 mx-auto my-3 rounded-full border border-gold/60 flex items-center justify-center bg-maroon/60">
+                <span class="font-display text-2xl gold-foil-text font-bold">S &amp; P</span>
+              </div>
+              <p class="font-serif italic text-sm text-parchment/90 leading-snug">
+                Two hearts, two families, and a lifetime of shared dreams.
+              </p>
+              <div class="mt-4 pt-3 border-t border-gold/30 text-[11px] uppercase tracking-[0.2em] text-goldbright">
+                Est. Jan 2027
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Editorial Story & Personal Family Invitation Note -->
+          <div class="md:col-span-8 space-y-4 font-editorial text-henna/90 text-base sm:text-[17px] leading-relaxed">
+            <p class="first-letter:font-display first-letter:text-4xl first-letter:text-crimson first-letter:font-bold first-letter:mr-2 first-letter:float-left">
+              Every great love story begins with a quiet spark that slowly blossoms into an unbreakable bond of friendship, mutual respect, and unspoken understanding. What started as a meeting of two kindred spirits soon became a cherished partnership—one where every shared laugh, every supportive glance, and every dream has led Shubham and Purvi to this sacred threshold.
+            </p>
+            <p>
+              In the rich tapestry of Indian tradition, a wedding is far more than the union of two individuals; it is the joyful confluence of two families, their heritage, values, and blessings. As Shubham and Purvi prepare to take their seven sacred vows around the ceremonial fire, our hearts overflow with gratitude for everyone who has shaped their journey.
+            </p>
+            <p class="font-serif italic text-lg sm:text-xl text-crimson pt-1">
+              “We warmly invite you to be part of our laughter, our rituals, our music, and the memories we will treasure for generations to come.”
+            </p>
+            <div class="pt-2 flex flex-wrap items-center gap-3 text-xs font-sans uppercase tracking-widest text-henna/75">
+              <span class="px-3 py-1 rounded-full bg-gold/15 border border-gold/40">3 Days of Celebration</span>
+              <span class="px-3 py-1 rounded-full bg-crimson/10 border border-crimson/30">Sacred Vedic Traditions</span>
+              <span class="px-3 py-1 rounded-full bg-emeraldroyal/10 border border-emeraldroyal/30">#ShubhamKiPurvi</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------- -->
+    <!-- 2. THE WEDDING FESTIVITIES (ITINERARY TIMELINE)         -->
+    <!-- ------------------------------------------------------- -->
+    <section id="festivities" class="space-y-10">
+      <!-- Section Heading -->
+      <div class="text-center reveal-item space-y-2">
+        <span class="text-xs uppercase tracking-[0.3em] text-gold font-semibold">Sacred Rituals &amp; Joyous Gatherings</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-crimson">THE WEDDING FESTIVITIES</h2>
+        <p class="font-serif italic text-xl sm:text-2xl text-henna/90">Let the celebrations begin!</p>
+        <div class="flex items-center justify-center gap-3 pt-2 max-w-xs mx-auto">
+          <span class="h-[1px] flex-1 bg-gold/60"></span>
+          <span class="text-crimson text-sm">❖</span>
+          <span class="h-[1px] flex-1 bg-gold/60"></span>
+        </div>
+      </div>
+
+      <!-- 3 Festivity Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7 sm:gap-8">
+
+        <!-- EVENT 1: HALDI (29TH JANUARY, 2027) -->
+        <div class="reveal-item royal-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between bg-gradient-to-b from-[#FFFDF7] to-[#FFF3D6] border-turmeric/50 hover:-translate-y-1.5 transition-all duration-300">
+          <div>
+            <!-- Date Badge & Illustration Row -->
+            <div class="flex items-center justify-between gap-4 mb-5">
+              <div class="bg-turmeric/15 border border-turmeric/40 rounded-2xl px-4 py-2.5 text-center">
+                <span class="block font-display text-2xl sm:text-3xl font-bold text-henna leading-none">29<sup class="text-xs">TH</sup></span>
+                <span class="block text-[11px] font-bold tracking-widest uppercase text-henna/80 mt-1">JANUARY, 2027</span>
+              </div>
+
+              <!-- Custom Haldi Urli & Marigold Illustration SVG -->
+              <div class="w-24 h-24 rounded-2xl bg-turmeric/10 border border-turmeric/30 p-2 flex items-center justify-center">
+                <svg viewBox="0 0 100 100" class="w-full h-full">
+                  <!-- Marigold Garlands -->
+                  <circle cx="22" cy="22" r="7" fill="#E69D24"/>
+                  <circle cx="36" cy="18" r="6" fill="#F2B705"/>
+                  <circle cx="78" cy="22" r="7" fill="#E69D24"/>
+                  <circle cx="64" cy="18" r="6" fill="#F2B705"/>
+                  <!-- Brass Urli Bowl -->
+                  <path d="M22 58 Q50 50 78 58 L72 78 Q50 86 28 78 Z" fill="#C59B38" stroke="#4A2511" stroke-width="1.5"/>
+                  <ellipse cx="50" cy="58" rx="28" ry="6" fill="#F7C948" stroke="#4A2511" stroke-width="1.5"/>
+                  <!-- Floating Rose & Marigold Petals inside Urli -->
+                  <circle cx="44" cy="58" r="3" fill="#D94E34"/>
+                  <circle cx="56" cy="57" r="3.5" fill="#E69D24"/>
+                  <circle cx="50" cy="60" r="2.5" fill="#FFF8EB"/>
+                  <!-- Haldi Paste Bowl -->
+                  <path d="M58 80 Q72 76 86 80 L83 90 Q72 94 61 90 Z" fill="#6B1424"/>
+                  <path d="M62 80 Q72 70 82 80 Z" fill="#F2B705"/>
+                </svg>
+              </div>
+            </div>
+
+            <span class="inline-block text-[11px] font-bold uppercase tracking-[0.2em] text-turmeric mb-1">Day One • Morning Ritual</span>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-henna mb-2">Haldi</h3>
+            <p class="font-editorial text-base text-henna/90 leading-relaxed mb-4">
+              A vibrant, sun-drenched morning soaked in aromatic turmeric, sandalwood, and rosewater. Surrounded by cascading marigold garlands, folk songs, and playful family banter, loved ones anoint Shubham and Purvi with golden <em>ubtan</em>—blessing them with radiance, prosperity, and a joyous start to their new chapter.
+            </p>
+            <div class="mb-5 px-3.5 py-2 rounded-xl bg-turmeric/15 border border-turmeric/35 text-xs text-henna">
+              <span class="font-bold uppercase tracking-wider text-henna">Attire Palette:</span> Shades of Sunshine Yellow, Marigold &amp; Ivory
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-turmeric/30 flex items-center justify-between gap-2">
+            <a href="https://maps.app.goo.gl/HDMbTw6mzK1Z9Xeu5" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-crimson hover:text-maroon underline underline-offset-4">
+              <span>📍 View Venue Map</span>
+            </a>
+            <button type="button" onclick="downloadICS('Haldi Ceremony - Shubham & Purvi', '20270129T053000Z', '20270129T083000Z', 'Auspicious Haldi celebration of Shubham & Purvi. Maps: https://maps.app.goo.gl/HDMbTw6mzK1Z9Xeu5')" class="px-3 py-1.5 rounded-full bg-turmeric/20 hover:bg-turmeric/35 text-henna text-xs font-medium transition cursor-pointer">
+              + Calendar
+            </button>
+          </div>
+        </div>
+
+        <!-- EVENT 2: MEHENDI & SANGEET (30TH JANUARY, 2027) -->
+        <div class="reveal-item royal-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between bg-gradient-to-b from-[#FFFDF9] to-[#F2F7F3] border-emeraldroyal/40 hover:-translate-y-1.5 transition-all duration-300">
+          <div>
+            <!-- Date Badge & Illustration Row -->
+            <div class="flex items-center justify-between gap-4 mb-5">
+              <div class="bg-emeraldroyal/10 border border-emeraldroyal/35 rounded-2xl px-4 py-2.5 text-center">
+                <span class="block font-display text-2xl sm:text-3xl font-bold text-emeraldroyal leading-none">30<sup class="text-xs">TH</sup></span>
+                <span class="block text-[11px] font-bold tracking-widest uppercase text-emeraldroyal/85 mt-1">JANUARY, 2027</span>
+              </div>
+
+              <!-- Custom Mehndi Cone & Musical Dholak/Notes Illustration SVG -->
+              <div class="w-24 h-24 rounded-2xl bg-emeraldroyal/10 border border-emeraldroyal/25 p-2 flex items-center justify-center">
+                <svg viewBox="0 0 100 100" class="w-full h-full">
+                  <!-- Ornate Mehndi Mandala Palm Motif -->
+                  <circle cx="42" cy="55" r="22" fill="none" stroke="#234E3C" stroke-width="1.8"/>
+                  <circle cx="42" cy="55" r="14" fill="none" stroke="#C59B38" stroke-width="1.4" stroke-dasharray="3 2"/>
+                  <circle cx="42" cy="55" r="6" fill="#6B1424"/>
+                  <!-- Henna Cone -->
+                  <path d="M62 22 L84 14 L74 38 Z" fill="#234E3C" stroke="#4A2511" stroke-width="1.2"/>
+                  <path d="M62 22 L56 28" stroke="#6B1424" stroke-width="2" stroke-linecap="round"/>
+                  <!-- Musical Notes for Sangeet -->
+                  <path d="M74 62 L74 46 L86 43 L86 59" fill="none" stroke="#C59B38" stroke-width="2"/>
+                  <circle cx="71" cy="62" r="3.5" fill="#6B1424"/>
+                  <circle cx="83" cy="59" r="3.5" fill="#6B1424"/>
+                </svg>
+              </div>
+            </div>
+
+            <span class="inline-block text-[11px] font-bold uppercase tracking-[0.2em] text-emeraldroyal mb-1">Day Two • Henna &amp; Musical Evening</span>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-emeraldroyal mb-2">Mehendi &amp; Sangeet</h3>
+            <p class="font-editorial text-base text-henna/90 leading-relaxed mb-4">
+              As the afternoon sun softens, delicate henna paste is adorned onto palms in intricate floral and paisley motifs symbolizing deep love. By twilight, the courtyard transforms into a dazzling musical gala filled with soulful melodies, choreographed family dances, and spirited celebration late into the night.
+            </p>
+            <div class="mb-5 px-3.5 py-2 rounded-xl bg-emeraldroyal/10 border border-emeraldroyal/30 text-xs text-henna">
+              <span class="font-bold uppercase tracking-wider text-emeraldroyal">Attire Palette:</span> Emerald Greens, Mehendi Hues &amp; Festive Evening Glam
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-emeraldroyal/25 flex items-center justify-between gap-2">
+            <a href="https://maps.app.goo.gl/HDMbTw6mzK1Z9Xeu5" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-crimson hover:text-maroon underline underline-offset-4">
+              <span>📍 View Venue Map</span>
+            </a>
+            <button type="button" onclick="downloadICS('Mehendi & Sangeet - Shubham & Purvi', '20270130T113000Z', '20270130T173000Z', 'Mehendi & Sangeet night of Shubham & Purvi. Maps: https://maps.app.goo.gl/HDMbTw6mzK1Z9Xeu5')" class="px-3 py-1.5 rounded-full bg-emeraldroyal/15 hover:bg-emeraldroyal/25 text-emeraldroyal text-xs font-medium transition cursor-pointer">
+              + Calendar
+            </button>
+          </div>
+        </div>
+
+        <!-- EVENT 3: WEDDING CEREMONY (31ST JANUARY, 2027) -->
+        <div class="reveal-item royal-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between bg-gradient-to-b from-[#FFFDF9] to-[#FBECEE] border-crimson/45 shadow-[0_14px_38px_rgba(107,20,36,0.14)] hover:-translate-y-1.5 transition-all duration-300">
+          <div>
+            <!-- Date Badge & Illustration Row -->
+            <div class="flex items-center justify-between gap-4 mb-5">
+              <div class="bg-crimson text-ivory border border-gold rounded-2xl px-4 py-2.5 text-center shadow-sm">
+                <span class="block font-display text-2xl sm:text-3xl font-bold gold-foil-text leading-none">31<sup class="text-xs">ST</sup></span>
+                <span class="block text-[11px] font-bold tracking-widest uppercase text-parchment mt-1">JANUARY, 2027</span>
+              </div>
+
+              <!-- Custom Sacred Agni Kund & Varmala Illustration SVG -->
+              <div class="w-24 h-24 rounded-2xl bg-crimson/10 border border-crimson/25 p-2 flex items-center justify-center">
+                <svg viewBox="0 0 100 100" class="w-full h-full">
+                  <!-- Interlocking Varmala Garlands -->
+                  <circle cx="42" cy="34" r="15" fill="none" stroke="#C59B38" stroke-width="3" stroke-dasharray="3 2"/>
+                  <circle cx="58" cy="34" r="15" fill="none" stroke="#6B1424" stroke-width="3" stroke-dasharray="3 2"/>
+                  <!-- Sacred Agni Fire -->
+                  <path d="M50 46 C58 55, 60 64, 50 68 C40 64, 42 55, 50 46 Z" fill="#E69D24"/>
+                  <path d="M50 53 C54 58, 55 64, 50 67 C45 64, 46 58, 50 53 Z" fill="#6B1424"/>
+                  <!-- Stepped Havan Kund -->
+                  <rect x="30" y="68" width="40" height="6" rx="1" fill="#C59B38" stroke="#4A2511" stroke-width="1"/>
+                  <rect x="24" y="74" width="52" height="7" rx="1" fill="#A37B24" stroke="#4A2511" stroke-width="1"/>
+                  <rect x="18" y="81" width="64" height="8" rx="1" fill="#6B1424" stroke="#4A2511" stroke-width="1"/>
+                </svg>
+              </div>
+            </div>
+
+            <span class="inline-block text-[11px] font-bold uppercase tracking-[0.2em] text-crimson mb-1">Day Three • The Sacred Union</span>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-crimson mb-2">Wedding Ceremony</h3>
+            <p class="font-editorial text-base text-henna/95 leading-relaxed mb-4">
+              The pinnacle of our celebrations begins with the royal arrival of the celebratory <em>Baraat</em>, followed by the fragrant floral <em>Jaimala</em> exchange. Beneath a canopy of blossoms and sacred Vedic chants, Shubham and Purvi take their <em>Saptapadi</em>—seven sacred steps around the holy Agni—binding their souls in eternal companionship.
+            </p>
+            <div class="mb-5 px-3.5 py-2 rounded-xl bg-crimson/10 border border-crimson/30 text-xs text-henna">
+              <span class="font-bold uppercase tracking-wider text-crimson">Attire Palette:</span> Royal Crimson, Silk Sarees, Sherwanis &amp; Traditional Heritage
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-crimson/25 flex items-center justify-between gap-2">
+            <a href="https://maps.app.goo.gl/eG5RF7DZMiQUEqTW6" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-crimson hover:text-maroon underline underline-offset-4">
+              <span>📍 View Wedding Venue</span>
+            </a>
+            <button type="button" onclick="downloadICS('Wedding Ceremony - Purvi & Shubham', '20270131T133000Z', '20270131T183000Z', 'Sacred Wedding Ceremony of Purvi & Shubham. Maps: https://maps.app.goo.gl/eG5RF7DZMiQUEqTW6')" class="px-3 py-1.5 rounded-full bg-crimson text-ivory hover:bg-maroon text-xs font-medium transition cursor-pointer">
+              + Calendar
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Expanded Hospitality & Travel Notes Strip -->
+      <div class="bg-gradient-to-r from-[#FFFDF9] via-parchment/70 to-[#FFFDF9] border border-gold/45 rounded-3xl p-6 sm:p-8 shadow-sm">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center md:text-left">
+          <div class="space-y-1.5">
+            <p class="text-xs uppercase tracking-[0.2em] text-crimson font-bold">Arrival &amp; Timings</p>
+            <h4 class="font-serif text-xl font-semibold text-henna">Graceful Punctuality</h4>
+            <p class="font-editorial text-sm text-henna/85 leading-relaxed">
+              We kindly request guests to arrive 30 minutes prior to the Baraat and sacred ceremonies so you don't miss a single cherished moment.
+            </p>
+          </div>
+          <div class="space-y-1.5 md:border-x md:border-gold/35 md:px-6">
+            <p class="text-xs uppercase tracking-[0.2em] text-emeraldroyal font-bold">Seasonal Comfort</p>
+            <h4 class="font-serif text-xl font-semibold text-henna">Late Winter Evenings</h4>
+            <p class="font-editorial text-sm text-henna/85 leading-relaxed">
+              Late January and early February bring pleasant sunny days and crisp, breezy nights—consider bringing a light pashmina shawl or stole for evening festivities.
+            </p>
+          </div>
+          <div class="space-y-1.5">
+            <p class="text-xs uppercase tracking-[0.2em] text-gold font-bold">Family Hospitality</p>
+            <h4 class="font-serif text-xl font-semibold text-henna">At Your Service</h4>
+            <p class="font-editorial text-sm text-henna/85 leading-relaxed">
+              Our family hospitality team will be present at each venue to assist elders and out-of-town guests with seating, parking, and comfort.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------- -->
+    <!-- 3. VENUE & GOOGLE MAPS DIRECTIONS SECTION (PAGE 3 PDF)  -->
+    <!-- ------------------------------------------------------- -->
+    <section id="venues" class="reveal-item space-y-8">
+      <div class="text-center space-y-2">
+        <span class="text-xs uppercase tracking-[0.3em] text-gold font-semibold">Where Celebrations Unfold</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-crimson">SACRED VENUES &amp; DIRECTIONS</h2>
+        <p class="font-serif italic text-xl text-henna/90">Tap below for direct Google Maps navigation</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+        <!-- Venue 1: Haldi · Mehendi · Sangeet -->
+        <div class="royal-card rounded-3xl p-7 sm:p-8 text-center flex flex-col items-center justify-between space-y-5">
+          <div class="w-14 h-14 rounded-full bg-turmeric/20 border border-turmeric/50 flex items-center justify-center text-crimson">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+          </div>
+
+          <div class="space-y-1.5">
+            <span class="text-[11px] font-bold uppercase tracking-[0.22em] text-turmeric">29th &amp; 30th January, 2027</span>
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-henna tracking-wide">
+              HALDI · MEHENDI · SANGEET
+            </h3>
+            <p class="font-serif italic text-base text-henna/85">
+              Pre-Wedding Festivities Venue
+            </p>
+          </div>
+
+          <div class="w-full pt-2 space-y-2.5">
+            <a href="https://maps.app.goo.gl/HDMbTw6mzK1Z9Xeu5" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-gradient-to-r from-crimson to-maroon text-ivory font-medium text-sm shadow-md hover:shadow-lg hover:scale-[1.02] transition-all">
+              <svg class="w-4 h-4 text-goldbright" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+              </svg>
+              <span>View Location on Google Maps</span>
+            </a>
+            <button type="button" onclick="copyMapLink('https://maps.app.goo.gl/HDMbTw6mzK1Z9Xeu5', 'Haldi, Mehendi & Sangeet')" class="text-xs text-henna/75 hover:text-crimson underline underline-offset-4 cursor-pointer">
+              Copy Location Link
+            </button>
+          </div>
+        </div>
+
+        <!-- Venue 2: Wedding Ceremony & Reception -->
+        <!-- Venue 2: Wedding Ceremony -->
+        <div class="royal-card rounded-3xl p-7 sm:p-8 text-center flex flex-col items-center justify-between space-y-5">
+          <div class="w-14 h-14 rounded-full bg-crimson/15 border border-crimson/40 flex items-center justify-center text-crimson">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+          </div>
+
+          <div class="space-y-1.5">
+            <span class="text-[11px] font-bold uppercase tracking-[0.22em] text-crimson">31st January, 2027</span>
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-henna tracking-wide">
+              WEDDING CEREMONY
+            </h3>
+            <p class="font-serif italic text-base text-henna/85">
+              Sacred Vows &amp; Celebrations Venue
+            </p>
+          </div>
+
+          <div class="w-full pt-2 space-y-2.5">
+            <a href="https://maps.app.goo.gl/eG5RF7DZMiQUEqTW6" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-gradient-to-r from-gold via-goldbright to-gold text-maroon font-semibold text-sm shadow-md hover:shadow-lg hover:scale-[1.02] transition-all">
+              <svg class="w-4 h-4 text-maroon" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+              </svg>
+              <span>View Location on Google Maps</span>
+            </a>
+            <button type="button" onclick="copyMapLink('https://maps.app.goo.gl/eG5RF7DZMiQUEqTW6', 'Wedding Ceremony')" class="text-xs text-henna/75 hover:text-crimson underline underline-offset-4 cursor-pointer">
+              Copy Location Link
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------- -->
+    <!-- 3.5 GUEST ETIQUETTE, DRESS CODE & BLESSINGS             -->
+    <!-- ------------------------------------------------------- -->
+    <section id="etiquette" class="reveal-item space-y-8">
+      <div class="text-center space-y-2">
+        <span class="text-xs uppercase tracking-[0.3em] text-gold font-semibold">Notes for Our Cherished Guests</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-crimson">CELEBRATION GUIDE &amp; BLESSINGS</h2>
+        <p class="font-serif italic text-xl text-henna/90">A few thoughtful details to help you prepare for the festivities</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Card 1: Dress Code & Color Story -->
+        <div class="bg-[#FFFDF9] border border-gold/45 rounded-3xl p-6 sm:p-7 shadow-sm space-y-3">
+          <div class="w-11 h-11 rounded-2xl bg-turmeric/20 text-crimson flex items-center justify-center font-display font-bold text-lg">
+            ✦
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-henna">Festive Color Palette</h3>
+          <p class="font-editorial text-sm text-henna/85 leading-relaxed">
+            Dress in your vibrant festive best! Embrace joyful yellows for <strong>Haldi</strong>, lush greens for <strong>Mehendi &amp; Sangeet</strong>, and regal reds, maroons, and traditional silks for the <strong>Wedding Ceremony</strong>.
+          </p>
+          <div class="flex items-center gap-2 pt-2">
+            <span class="w-6 h-6 rounded-full bg-turmeric border border-henna/20" title="Haldi Yellow"></span>
+            <span class="w-6 h-6 rounded-full bg-emeraldroyal border border-henna/20" title="Mehendi Green"></span>
+            <span class="w-6 h-6 rounded-full bg-crimson border border-henna/20" title="Wedding Crimson"></span>
+            <span class="w-6 h-6 rounded-full bg-gold border border-henna/20" title="Royal Gold"></span>
+          </div>
+        </div>
+
+        <!-- Card 2: Memories & Wedding Hashtag -->
+        <div class="bg-[#FFFDF9] border border-gold/45 rounded-3xl p-6 sm:p-7 shadow-sm space-y-3">
+          <div class="w-11 h-11 rounded-2xl bg-crimson/15 text-crimson flex items-center justify-center font-display font-bold text-lg">
+            ❖
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-henna">Capture the Joy</h3>
+          <p class="font-editorial text-sm text-henna/85 leading-relaxed">
+            We would love to see the celebration through your eyes! Share your candid smiles, dance reels, and favorite snapshots using our official wedding hashtag so we can relive every moment together.
+          </p>
+          <div class="pt-1">
+            <span class="inline-block px-3.5 py-1.5 rounded-full bg-crimson/10 border border-crimson/30 text-crimson font-semibold text-xs tracking-wider">
+              #ShubhamKiPurvi
+            </span>
+          </div>
+        </div>
+
+        <!-- Card 3: No Boxed Gifts / Blessings Only -->
+        <div class="bg-[#FFFDF9] border border-gold/45 rounded-3xl p-6 sm:p-7 shadow-sm space-y-3">
+          <div class="w-11 h-11 rounded-2xl bg-emeraldroyal/15 text-emeraldroyal flex items-center justify-center font-display font-bold text-lg">
+            ❀
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-henna">Your Blessings Are Priceless</h3>
+          <p class="font-editorial text-sm text-henna/85 leading-relaxed">
+            Having you travel from near and far to stand beside us as we begin our married life is the greatest gift we could ever wish for. Kindly grace us with your warm presence, prayers, and heartfelt blessings.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------- -->
+    <!-- 4. LOVE, REGARDS, INTERACTIVE RSVP & BLESSINGS WALL     -->
+    <!-- ------------------------------------------------------- -->
+    <section id="rsvp" class="reveal-item space-y-10">
+      <div class="royal-card rounded-3xl p-7 sm:p-12 overflow-hidden">
+        <!-- Header -->
+        <div class="text-center max-w-xl mx-auto space-y-2 mb-8">
+          <span class="text-xs uppercase tracking-[0.3em] text-gold font-semibold">Love and Regards</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold text-crimson">We Look Forward to Celebrating with You</h2>
+          <p class="font-serif italic text-lg sm:text-xl text-henna/90">
+            “Your presence and blessings mean the world to us”
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- RSVP Form (Left 7 Cols) -->
+          <form id="rsvp-form" class="lg:col-span-7 space-y-4 bg-ivory/80 border border-gold/40 rounded-2xl p-6">
+            <h3 class="font-display text-lg font-bold text-crimson tracking-wider uppercase border-b border-gold/30 pb-2">
+              Confirm Your Presence (RSVP)
+            </h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="guest-name" class="block text-xs font-semibold uppercase tracking-wider text-henna mb-1">Full Name *</label>
+                <input id="guest-name" type="text" required placeholder="e.g., Aarav Sharma" class="w-full px-4 py-2.5 rounded-xl bg-white border border-gold/45 text-henna text-sm focus:outline-none focus:border-crimson"/>
+              </div>
+              <div>
+                <label for="guest-count" class="block text-xs font-semibold uppercase tracking-wider text-henna mb-1">Number of Guests *</label>
+                <select id="guest-count" class="w-full px-4 py-2.5 rounded-xl bg-white border border-gold/45 text-henna text-sm focus:outline-none focus:border-crimson">
+                  <option value="1 Guest">1 Guest</option>
+                  <option value="2 Guests" selected>2 Guests</option>
+                  <option value="3 Guests">3 Guests</option>
+                  <option value="4 Guests">4 Guests</option>
+                  <option value="Family (5+)">Family (5+)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <span class="block text-xs font-semibold uppercase tracking-wider text-henna mb-2">Festivities You Will Grace</span>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+                <label class="flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-gold/35 cursor-pointer">
+                  <input type="checkbox" name="events" value="Haldi (29 Jan)" checked class="accent-crimson"/>
+                  <span>Haldi (29 Jan)</span>
+                </label>
+                <label class="flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-gold/35 cursor-pointer">
+                  <input type="checkbox" name="events" value="Mehendi & Sangeet (30 Jan)" checked class="accent-crimson"/>
+                  <span>Mehendi &amp; Sangeet</span>
+                </label>
+                <label class="flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-gold/35 cursor-pointer">
+                  <input type="checkbox" name="events" value="Wedding (31 Jan)" checked class="accent-crimson"/>
+                  <span>Wedding (31 Jan)</span>
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <label for="guest-blessing" class="block text-xs font-semibold uppercase tracking-wider text-henna mb-1">Blessings &amp; Wishes for the Couple</label>
+              <textarea id="guest-blessing" rows="2" placeholder="Write a warm blessing for Purvi & Shubham..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-gold/45 text-henna text-sm focus:outline-none focus:border-crimson"></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-3.5 rounded-full bg-gradient-to-r from-crimson to-maroon text-ivory font-semibold tracking-wider uppercase text-xs sm:text-sm shadow-md hover:shadow-lg hover:scale-[1.01] active:scale-95 transition-all cursor-pointer">
+              Send RSVP &amp; Blessings
+            </button>
+          </form>
+
+          <!-- Live Blessings Wall (Right 5 Cols) -->
+          <div class="lg:col-span-5 bg-ivory/80 border border-gold/40 rounded-2xl p-6 flex flex-col justify-between h-full">
+            <div>
+              <h3 class="font-display text-lg font-bold text-crimson tracking-wider uppercase border-b border-gold/30 pb-2 mb-4">
+                Blessings Wall
+              </h3>
+              <div id="blessings-list" class="space-y-3 max-h-64 overflow-y-auto pr-1">
+                <div class="bg-white border border-gold/35 rounded-xl p-3.5 shadow-sm">
+                  <p class="font-serif italic text-base text-henna leading-snug">
+                    “Wishing Purvi &amp; Shubham a lifetime filled with endless love, laughter, and togetherness!”
+                  </p>
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-crimson mt-2">
+                    — Radha Madhav Nikunj Family
+                  </p>
+                </div>
+              </div>
+            </div>
+            <p class="text-[11px] text-henna/70 italic mt-4 text-center">
+              Your message appears here immediately upon sending.
+            </p>
+          </div>
+        </div>
+
+        <!-- Family Sign-Off Footer (Centered) -->
+        <div class="mt-12 pt-8 border-t border-gold/40 text-center flex flex-col items-center justify-center space-y-6">
+          <div class="space-y-1.5 text-center">
+            <p class="text-xs uppercase tracking-[0.28em] text-gold font-bold">RSVP</p>
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-crimson tracking-wide">
+              Radha Madhav Nikunj Family
+            </h3>
+          </div>
+
+          <!-- Family Contact Assistance Grid -->
+          <div class="w-full max-w-3xl mx-auto pt-2 text-center">
+            <p class="text-[11px] uppercase tracking-[0.24em] text-henna/75 font-semibold mb-4">
+              For Travel, Stay &amp; Guest Assistance, Tap to Message on WhatsApp
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 justify-items-center">
+              <a href="https://wa.me/916206418026" target="_blank" rel="noopener noreferrer" class="w-full group bg-ivory/90 hover:bg-parchment/80 border border-gold/45 rounded-2xl p-4 transition-all shadow-sm hover:shadow flex flex-col items-center justify-center text-center">
+                <span class="block text-[10px] uppercase tracking-widest text-gold font-bold">Brother</span>
+                <span class="block font-serif text-lg font-bold text-crimson mt-0.5">Rohit Sinha</span>
+                <span class="inline-flex items-center justify-center gap-1 font-sans text-xs font-medium text-henna group-hover:text-emeraldroyal mt-1">
+                  <span>💬 +91-6206418026</span>
+                </span>
+              </a>
+
+              <a href="https://wa.me/919334709896" target="_blank" rel="noopener noreferrer" class="w-full group bg-ivory/90 hover:bg-parchment/80 border border-gold/45 rounded-2xl p-4 transition-all shadow-sm hover:shadow flex flex-col items-center justify-center text-center">
+                <span class="block text-[10px] uppercase tracking-widest text-gold font-bold">Father</span>
+                <span class="block font-serif text-lg font-bold text-crimson mt-0.5">Rupendra Kumar</span>
+                <span class="inline-flex items-center justify-center gap-1 font-sans text-xs font-medium text-henna group-hover:text-emeraldroyal mt-1">
+                  <span>💬 +91-9334709896</span>
+                </span>
+              </a>
+
+              <a href="https://wa.me/918340521105" target="_blank" rel="noopener noreferrer" class="w-full group bg-ivory/90 hover:bg-parchment/80 border border-gold/45 rounded-2xl p-4 transition-all shadow-sm hover:shadow flex flex-col items-center justify-center text-center">
+                <span class="block text-[10px] uppercase tracking-widest text-gold font-bold">Mother</span>
+                <span class="block font-serif text-lg font-bold text-crimson mt-0.5">Swati Sinha</span>
+                <span class="inline-flex items-center justify-center gap-1 font-sans text-xs font-medium text-henna group-hover:text-emeraldroyal mt-1">
+                  <span>💬 +91-8340521105</span>
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <div class="pt-4 text-center">
+            <p class="font-serif italic text-lg text-henna/85">With Love</p>
+            <p class="font-display text-2xl sm:text-3xl font-bold gold-foil-text mt-1">
+              Purvi &amp; Shubham
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Credit -->
+    <footer class="text-center pt-2 pb-6">
+      <p class="font-sans text-xs uppercase tracking-[0.25em] text-henna/65">
+        Website by <span class="font-semibold text-crimson">Rohit Sinha</span>
+      </p>
+    </footer>
+
+  </main>
+
+  <!-- Custom Non-Blocking Toast Notification -->
+  <div id="toast-box" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-2">
+    <div id="toast-message" class="px-5 py-3 rounded-full bg-maroon text-ivory border border-gold text-xs sm:text-sm font-medium shadow-xl">
+      Message
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- INTERACTIVE JAVASCRIPT (CURTAIN, PETALS, TIMER, AUDIO)    -->
+  <!-- ========================================================= -->
+  <script>
+    // 1. Toast Notification Helper (Replaces alert)
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      const text = document.getElementById('toast-message');
+      text.textContent = msg;
+      box.classList.remove('opacity-0', '-translate-y-2');
+      box.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        box.classList.remove('opacity-100', 'translate-y-0');
+        box.classList.add('opacity-0', '-translate-y-2');
+      }, 3200);
+    }
+
+    // 2. Traditional Indian Classical Sitar & Tanpura Synthesizer (Raag Yaman)
+    let audioCtx = null;
+    let melodyInterval = null;
+    let tanpuraInterval = null;
+    let isSoundOn = false;
+    let phraseStep = 0;
+
+    // Traditional Raag Yaman (Kalyan Thaat) auspicious wedding melody in D (Sa = D4 = 293.66 Hz)
+    // Swaras: Ni3(277.18), Sa(293.66), Re(329.63), Ga(369.99), Ma#(415.30), Pa(440.00), Dha(493.88), Ni(554.37), Sa'(587.33)
+    const yamanMelody = [
+      { freq: 277.18, dur: 0.7 }, // Ni
+      { freq: 329.63, dur: 0.7 }, // Re
+      { freq: 369.99, dur: 0.9 }, // Ga
+      { freq: 415.30, dur: 0.7 }, // Ma#
+      { freq: 440.00, dur: 1.2 }, // Pa
+      { freq: 369.99, dur: 0.7 }, // Ga
+      { freq: 329.63, dur: 0.7 }, // Re
+      { freq: 293.66, dur: 1.4 }, // Sa
+      { freq: 440.00, dur: 0.7 }, // Pa
+      { freq: 493.88, dur: 0.7 }, // Dha
+      { freq: 554.37, dur: 0.8 }, // Ni
+      { freq: 587.33, dur: 1.5 }, // Sa'
+      { freq: 554.37, dur: 0.7 }, // Ni
+      { freq: 493.88, dur: 0.7 }, // Dha
+      { freq: 440.00, dur: 1.1 }, // Pa
+      { freq: 369.99, dur: 0.8 }, // Ga
+      { freq: 329.63, dur: 0.8 }, // Re
+      { freq: 293.66, dur: 1.6 }  // Sa
+    ];
+
+    // Pluck a warm Sitar string with metallic jawari harmonic overtones & slight meend glide
+    function playSitarNote(freq, duration = 1.2) {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+
+        const now = audioCtx.currentTime;
+
+        // Primary plucked string (triangle + filtered sawtooth for rich sitar resonance)
+        const osc1 = audioCtx.createOscillator();
+        const osc2 = audioCtx.createOscillator();
+        const filter = audioCtx.createBiquadFilter();
+        const gain = audioCtx.createGain();
+
+        osc1.type = 'triangle';
+        osc2.type = 'sawtooth';
+
+        // Subtle traditional meend (pitch bend) into the note
+        osc1.frequency.setValueAtTime(freq * 0.985, now);
+        osc1.frequency.exponentialRampToValueAtTime(freq, now + 0.14);
+
+        // Octave harmonic sympathetic string resonance
+        osc2.frequency.setValueAtTime(freq * 2, now);
+
+        // Bandpass/Lowpass filter sweeping down like a plucked string decaying
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(freq * 5.5, now);
+        filter.frequency.exponentialRampToValueAtTime(freq * 1.4, now + duration + 0.8);
+        filter.Q.value = 3.2;
+
+        // Pluck envelope
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.055, now + 0.035);
+        gain.gain.exponentialRampToValueAtTime(0.018, now + 0.45);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration + 1.1);
+
+        const subGain = audioCtx.createGain();
+        subGain.gain.value = 0.22;
+
+        osc1.connect(filter);
+        osc2.connect(subGain);
+        subGain.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + duration + 1.2);
+        osc2.stop(now + duration + 1.2);
+      } catch (e) {
+        // Ignore audio restrictions if blocked
+      }
+    }
+
+    // Soft Tanpura Drone (Pa - Sa' - Sa' - Sa) in D
+    function playTanpuraCycle() {
+      if (!isSoundOn) return;
+      const droneNotes = [220.00, 293.66, 293.66, 146.83]; // Pa (A3), Sa (D4), Sa (D4), Low Sa (D3)
+      droneNotes.forEach((freq, idx) => {
+        setTimeout(() => {
+          if (!isSoundOn || !audioCtx) return;
+          try {
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const filter = audioCtx.createBiquadFilter();
+            const gain = audioCtx.createGain();
+
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(freq, now);
+
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(freq * 3.2, now);
+            filter.Q.value = 4.0;
+
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.linearRampToValueAtTime(0.016, now + 0.35);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 3.2);
+
+            osc.connect(filter);
+            filter.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start(now);
+            osc.stop(now + 3.3);
+          } catch (e) {}
+        }, idx * 850);
+      });
+    }
+
+    function stepYamanMelody() {
+      if (!isSoundOn) return;
+      const note = yamanMelody[phraseStep % yamanMelody.length];
+      playSitarNote(note.freq, note.dur);
+      phraseStep++;
+      melodyInterval = setTimeout(stepYamanMelody, note.dur * 950);
+    }
+
+    function toggleSound(forceOn = false) {
+      const icon = document.getElementById('sound-icon');
+      const label = document.getElementById('sound-label');
+
+      if (forceOn || !isSoundOn) {
+        if (isSoundOn && forceOn) return;
+        isSoundOn = true;
+        icon.textContent = '🪕';
+        label.textContent = 'Sitar On';
+        playTanpuraCycle();
+        tanpuraInterval = setInterval(playTanpuraCycle, 3600);
+        stepYamanMelody();
+      } else {
+        isSoundOn = false;
+        icon.textContent = '🔔';
+        label.textContent = 'Sitar Off';
+        clearTimeout(melodyInterval);
+        clearInterval(tanpuraInterval);
+        melodyInterval = null;
+        tanpuraInterval = null;
+      }
+    }
+
+    document.getElementById('sound-toggle-btn').addEventListener('click', () => toggleSound());
+
+    // 3. Royal Curtain Entrance Interaction
+    document.getElementById('open-invite-btn').addEventListener('click', () => {
+      const overlay = document.getElementById('curtain-overlay');
+      const seal = document.getElementById('curtain-seal');
+      seal.style.opacity = '0';
+      seal.style.transform = 'scale(0.9)';
+      overlay.classList.add('opened');
+      toggleSound(true);
+    });
+
+    // 4. Live Countdown Timer to 31st January 2027
+    function updateCountdown() {
+      const targetDate = new Date('2027-01-31T18:00:00+05:30').getTime();
+      const now = Date.now();
+      const diff = targetDate - now;
+
+      if (diff <= 0) {
+        document.getElementById('cd-days').textContent = '00';
+        document.getElementById('cd-hours').textContent = '00';
+        document.getElementById('cd-mins').textContent = '00';
+        document.getElementById('cd-secs').textContent = '00';
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / 1000 / 60) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // 5. Copy Map Link Helper (using execCommand for iFrame compatibility)
+    function copyMapLink(url, label) {
+      const tempInput = document.createElement('input');
+      tempInput.value = url;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(`Copied ${label} Google Maps link!`);
+      } catch (err) {
+        showToast('Could not copy link. Tap "View Location" to open Maps.');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // 6. Download .ICS Calendar File Helper
+    function downloadICS(title, startUTC, endUTC, description) {
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Shubham & Purvi Wedding//EN',
+        'BEGIN:VEVENT',
+        `DTSTART:${startUTC}`,
+        `DTEND:${endUTC}`,
+        `SUMMARY:${title}`,
+        `DESCRIPTION:${description}`,
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `${title.replace(/[^a-z0-9]/gi, '_')}.ics`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast(`Added "${title}" to your calendar download!`);
+    }
+
+    // 7. Interactive RSVP & Live Blessings Wall Submission
+    document.getElementById('rsvp-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('guest-name').value.trim();
+      const count = document.getElementById('guest-count').value;
+      const blessing = document.getElementById('guest-blessing').value.trim();
+
+      if (!name) return;
+
+      const list = document.getElementById('blessings-list');
+      const card = document.createElement('div');
+      card.className = 'bg-ivory border border-gold rounded-xl p-3.5 shadow-sm transition-all';
+
+      const quote = document.createElement('p');
+      quote.className = 'font-serif italic text-base text-henna leading-snug';
+      quote.textContent = blessing
+        ? `“${blessing}”`
+        : `“Heartiest congratulations to Shubham & Purvi! Looking forward to celebrating with ${count}.”`;
+
+      const author = document.createElement('p');
+      author.className = 'text-[11px] font-bold uppercase tracking-wider text-crimson mt-2';
+      author.textContent = `— ${name} (${count})`;
+
+      card.appendChild(quote);
+      card.appendChild(author);
+      list.prepend(card);
+
+      this.reset();
+      showToast(`Thank you ${name}! Your RSVP & blessings have been recorded.`);
+    });
+
+    // 8. Scroll Reveal Intersection Observer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal-item').forEach(el => observer.observe(el));
+
+    // 9. Ambient Floating Marigold Petals Canvas Animation
+    window.addEventListener('load', () => {
+      const canvas = document.getElementById('petals-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = canvas.width = window.innerWidth;
+      let height = canvas.height = window.innerHeight;
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const colors = ['rgba(230, 157, 36, 0.35)', 'rgba(212, 175, 55, 0.32)', 'rgba(107, 20, 36, 0.22)'];
+      const petals = Array.from({ length: 24 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 5 + 3,
+        speedY: Math.random() * 0.6 + 0.25,
+        speedX: Math.random() * 0.6 - 0.3,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.02,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+
+      function animatePetals() {
+        ctx.clearRect(0, 0, width, height);
+        petals.forEach(p => {
+          p.y += p.speedY;
+          p.x += p.speedX + Math.sin(p.angle) * 0.3;
+          p.angle += p.spin;
+
+          if (p.y > height + 10) {
+            p.y = -10;
+            p.x = Math.random() * width;
+          }
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.r, p.r * 0.55, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+        requestAnimationFrame(animatePetals);
+      }
+      animatePetals();
+    });
+  </script>
+</body>
+</html>
